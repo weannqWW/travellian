@@ -33,8 +33,16 @@
     width: 234px;
     height: auto;
 
+    @include tablet {
+      align-self: flex-start;
+      width: 194px;
+      margin-top: 2px;
+    }
+
     @include mobile {
+      align-self: center;
       width: 140px;
+      margin-top: 0;
     }
   }
 
@@ -84,7 +92,7 @@
   &__login {
     font-size: 20px;
     text-decoration: none;
-    transition: color $transition;
+
 
     &:hover {
       color: $color-accent;
@@ -112,7 +120,7 @@
     height: 2px;
     border-radius: 1px;
     background-color: $color-white;
-    transition: transform $transition, opacity $transition;
+
   }
 
   &--open &__burger-line:nth-child(1) {
@@ -156,7 +164,7 @@
     font-size: 20px;
     line-height: 24px;
     text-decoration: none;
-    transition: border-color $transition;
+
 
     &:hover {
       border-color: $color-accent;

@@ -10,7 +10,7 @@
   }
 
   @include tablet {
-    padding-bottom: 240px;
+    padding-bottom: 180px;
   }
 
   &__heading::after {
@@ -19,23 +19,28 @@
 
   &__list {
     @include reset-list;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
     gap: $gap;
     padding: 37px 0;
 
     @include tablet {
-      grid-template-columns: 1fr;
+      gap: 0;
       padding: 0;
     }
   }
 
-  // Второе фото стоит выше остальных
-  &__item:nth-child(2) {
-    transform: translateY(-37px);
+  &__item {
+    flex: 0 0 calc((100% - 3 * $gap) / 4);
 
     @include tablet {
-      transform: none;
+      flex-basis: 100%;
+    }
+  }
+
+  // Копии нужны только для широкого ряда из четырёх фото.
+  &__item--repeat {
+    @include tablet {
+      display: none;
     }
   }
 
@@ -55,6 +60,21 @@
 
     @include mobile {
       height: 320px;
+    }
+  }
+}
+
+@media (min-width: ($screen-tablet + 1px)) {
+  // Второе фото приподнято для соответствия макету.
+  @for $photo from 2 through 5 {
+    .gallery [data-raised-photo="#{$photo}"] .gallery__item:nth-child(#{$photo}) .gallery__image {
+      transform: translateY(-37px);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .gallery__image {
+      transition: transform 230ms ease;
     }
   }
 }

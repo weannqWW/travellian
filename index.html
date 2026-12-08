@@ -7,20 +7,6 @@
   <title>Travellian — Travel Agency</title>
   <link rel="icon" href="images/icons/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="images/hero-1.webp" as="image" type="image/webp" fetchpriority="high">
-  <script>
-    // Заранее загружает шрифты первого экрана. При открытии с диска (file://) не срабатывает: там Chrome такое блокирует.
-    if (location.protocol !== 'file:') {
-      for (const name of ['playfair-display-latin', 'rubik-latin']) {
-        const link = document.createElement('link');
-        link.rel = 'preload';
-        link.as = 'font';
-        link.type = 'font/woff2';
-        link.href = 'fonts/' + name + '.woff2';
-        link.crossOrigin = 'anonymous';
-        document.head.append(link);
-      }
-    }
-  </script>
   <link rel="stylesheet" href="styles/css/main.css">
   <script src="scripts/main.js" defer></script>
 </head>
@@ -56,17 +42,17 @@
   </header>
 
   <main>
-    <!-- Первый экран: заголовок, форма поездки и слайдер фона -->
-    <section class="hero hero--slide-1" id="hero">
+    <!-- Первый экран: заголовок и форма поездки -->
+    <section class="hero" id="hero">
       <div class="hero__inner container">
         <h1 class="hero__title">Start your unforgettable <br>journey with us.</h1>
         <p class="hero__subtitle">The best travel for your jouney begins now</p>
 
-        <form class="booking" id="booking" action="#" method="get" novalidate>
+        <form class="booking" id="booking" data-demo>
           <div class="booking__fields">
             <label class="booking__field">
               <span class="booking__label">Destination</span>
-              <input class="booking__input" type="text" name="destination" value="Dubai" autocomplete="off">
+              <input class="booking__input" type="text" name="destination" value="Dubai" autocomplete="off" required>
             </label>
 
             <label class="booking__field">
@@ -83,18 +69,12 @@
 
             <label class="booking__field">
               <span class="booking__label">Check in</span>
-              <span class="booking__date">
-                <span class="booking__date-text">Sun, 17th Sep 2020</span>
-                <input class="booking__date-input" type="date" name="check-in" value="2020-09-17">
-              </span>
+              <input class="booking__input booking__input--date" type="date" name="check-in" value="2020-09-17" required>
             </label>
 
             <label class="booking__field">
               <span class="booking__label">Check out</span>
-              <span class="booking__date">
-                <span class="booking__date-text">Tue, 17th Oct 2020</span>
-                <input class="booking__date-input" type="date" name="check-out" value="2020-10-17">
-              </span>
+              <input class="booking__input booking__input--date" type="date" name="check-out" value="2020-10-17" required>
             </label>
           </div>
 
@@ -102,24 +82,9 @@
             <span class="booking__submit-text">Book Now</span>
             <img class="booking__submit-icon" src="images/icons/arrow-white.svg" alt="" width="23" height="16">
           </button>
-
-          <p class="booking__message" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
 
-      <div class="hero__slider" role="group" aria-label="Background photo">
-        <div class="hero__dots">
-          <button class="hero__dot hero__dot--active" type="button" aria-label="Show slide 1" aria-pressed="true"></button>
-          <button class="hero__dot" type="button" aria-label="Show slide 2" aria-pressed="false"></button>
-          <button class="hero__dot" type="button" aria-label="Show slide 3" aria-pressed="false"></button>
-          <button class="hero__dot" type="button" aria-label="Show slide 4" aria-pressed="false"></button>
-          <button class="hero__dot" type="button" aria-label="Show slide 5" aria-pressed="false"></button>
-        </div>
-        <div class="hero__arrows">
-          <button class="hero__arrow hero__arrow--prev" type="button" aria-label="Previous slide"></button>
-          <button class="hero__arrow hero__arrow--next" type="button" aria-label="Next slide"></button>
-        </div>
-      </div>
     </section>
 
     <!-- Popular Destinations: карусель городов -->
@@ -131,49 +96,51 @@
             <p class="section-title__text destinations__text">Most popular destinations around the world, from historical places to natural wonders.</p>
           </div>
           <div class="arrows section__arrows" data-carousel-controls="destinations">
-            <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous destination"></button>
-            <button class="arrows__button arrows__button--next" type="button" aria-label="Next destination"></button>
+            <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous destination" aria-controls="destinations-slides"></button>
+            <button class="arrows__button arrows__button--next" type="button" aria-label="Next destination" aria-controls="destinations-slides"></button>
           </div>
         </div>
 
-        <ul class="destinations__list" data-carousel="destinations">
-          <li class="destinations__item">
-            <article class="destination-card">
-              <img class="destination-card__image" src="images/destination-berlin.webp" alt="Monument of Berlin at sunset" width="497" height="661" loading="lazy">
-              <div class="destination-card__content">
-                <h3 class="destination-card__title">Monument of Berlin</h3>
-                <p class="destination-card__location">Berlin, Germany</p>
-              </div>
-            </article>
-          </li>
-          <li class="destinations__item">
-            <article class="destination-card">
-              <img class="destination-card__image" src="images/destination-london.webp" alt="Millennium Bridge in London" width="497" height="661" loading="lazy">
-              <div class="destination-card__content">
-                <h3 class="destination-card__title">Millennium Bridge</h3>
-                <p class="destination-card__location">London, United Kingdom</p>
-              </div>
-            </article>
-          </li>
-          <li class="destinations__item">
-            <article class="destination-card">
-              <img class="destination-card__image" src="images/destination-venice.webp" alt="Rialto Bridge in Venice" width="497" height="661" loading="lazy">
-              <div class="destination-card__content">
-                <h3 class="destination-card__title">Rialto Bridge</h3>
-                <p class="destination-card__location">Venice, Italy</p>
-              </div>
-            </article>
-          </li>
-          <li class="destinations__item">
-            <article class="destination-card">
-              <img class="destination-card__image" src="images/destination-bali.webp" alt="Bali landscape" width="497" height="661" loading="lazy">
-              <div class="destination-card__content">
-                <h3 class="destination-card__title">Bali</h3>
-                <p class="destination-card__location">Thailand, Asia</p>
-              </div>
-            </article>
-          </li>
-        </ul>
+        <div class="carousel" id="destinations-slides" role="region" aria-label="Popular destinations" tabindex="0">
+          <ul class="carousel__list destinations__list">
+            <li class="destinations__item">
+              <article class="destination-card">
+                <img class="destination-card__image" src="images/destination-berlin.webp" alt="Monument of Berlin at sunset" width="497" height="661" loading="lazy">
+                <div class="destination-card__content">
+                  <h3 class="destination-card__title">Monument of Berlin</h3>
+                  <p class="destination-card__location">Berlin, Germany</p>
+                </div>
+              </article>
+            </li>
+            <li class="destinations__item">
+              <article class="destination-card">
+                <img class="destination-card__image" src="images/destination-london.webp" alt="Millennium Bridge in London" width="497" height="661" loading="lazy">
+                <div class="destination-card__content">
+                  <h3 class="destination-card__title">Millennium Bridge</h3>
+                  <p class="destination-card__location">London, United Kingdom</p>
+                </div>
+              </article>
+            </li>
+            <li class="destinations__item">
+              <article class="destination-card">
+                <img class="destination-card__image" src="images/destination-venice.webp" alt="Rialto Bridge in Venice" width="497" height="661" loading="lazy">
+                <div class="destination-card__content">
+                  <h3 class="destination-card__title">Rialto Bridge</h3>
+                  <p class="destination-card__location">Venice, Italy</p>
+                </div>
+              </article>
+            </li>
+            <li class="destinations__item">
+              <article class="destination-card">
+                <img class="destination-card__image" src="images/destination-bali.webp" alt="Bali landscape" width="497" height="661" loading="lazy">
+                <div class="destination-card__content">
+                  <h3 class="destination-card__title">Bali</h3>
+                  <p class="destination-card__location">Thailand, Asia</p>
+                </div>
+              </article>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -186,55 +153,57 @@
             <p class="section-title__text">Check out our special offer and discounts</p>
           </div>
           <div class="arrows section__arrows" data-carousel-controls="offers">
-            <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous offer"></button>
-            <button class="arrows__button arrows__button--next" type="button" aria-label="Next offer"></button>
+            <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous offer" aria-controls="offers-slides"></button>
+            <button class="arrows__button arrows__button--next" type="button" aria-label="Next offer" aria-controls="offers-slides"></button>
           </div>
         </div>
 
-        <ul class="offers__list" data-carousel="offers">
-          <li class="offers__item">
-            <article class="offer-card">
-              <img class="offer-card__image" src="images/offer-lisbon.webp" alt="Street in Lisbon" width="437" height="286" loading="lazy">
-              <div class="offer-card__body">
-                <h3 class="offer-card__title">Lisbon, Portugal</h3>
-                <img class="rating offer-card__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
-                <p class="offer-card__text">5 nights and 4 days in 5 star hotel, breakfast and lunch included. Very popular during the renaissance. Passage and going through the cites of the world in classical literature.</p>
-                <div class="offer-card__footer">
-                  <p class="offer-card__price">From <span class="offer-card__price-value">€500</span></p>
-                  <a class="button offer-card__button" href="#booking" data-destination="Lisbon">Details</a>
+        <div class="carousel" id="offers-slides" role="region" aria-label="Special offers" tabindex="0">
+          <ul class="carousel__list offers__list">
+            <li class="offers__item">
+              <article class="offer-card">
+                <img class="offer-card__image" src="images/offer-lisbon.webp" alt="Street in Lisbon" width="437" height="286" loading="lazy">
+                <div class="offer-card__body">
+                  <h3 class="offer-card__title">Lisbon, Portugal</h3>
+                  <img class="rating offer-card__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
+                  <p class="offer-card__text">5 nights and 4 days in 5 star hotel, breakfast and lunch included. Very popular during the renaissance. Passage and going through the cites of the world in classical literature.</p>
+                  <div class="offer-card__footer">
+                    <p class="offer-card__price">From <span class="offer-card__price-value">€500</span></p>
+                    <a class="button offer-card__button" href="#booking">Details</a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </li>
-          <li class="offers__item">
-            <article class="offer-card">
-              <img class="offer-card__image" src="images/offer-athens.webp" alt="Acropolis of Athens" width="437" height="286" loading="lazy">
-              <div class="offer-card__body">
-                <h3 class="offer-card__title">Athens, Greece</h3>
-                <img class="rating offer-card__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
-                <p class="offer-card__text">5 nights and 4 days in 5 star hotel, breakfast and lunch included. Very popular during the renaissance. Passage and going through the cites of the world in classical literature.</p>
-                <div class="offer-card__footer">
-                  <p class="offer-card__price">From <span class="offer-card__price-value">€800</span></p>
-                  <a class="button offer-card__button" href="#booking" data-destination="Athens">Details</a>
+              </article>
+            </li>
+            <li class="offers__item">
+              <article class="offer-card">
+                <img class="offer-card__image" src="images/offer-athens.webp" alt="Acropolis of Athens" width="437" height="286" loading="lazy">
+                <div class="offer-card__body">
+                  <h3 class="offer-card__title">Athens, Greece</h3>
+                  <img class="rating offer-card__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
+                  <p class="offer-card__text">5 nights and 4 days in 5 star hotel, breakfast and lunch included. Very popular during the renaissance. Passage and going through the cites of the world in classical literature.</p>
+                  <div class="offer-card__footer">
+                    <p class="offer-card__price">From <span class="offer-card__price-value">€800</span></p>
+                    <a class="button offer-card__button" href="#booking">Details</a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </li>
-          <li class="offers__item">
-            <article class="offer-card">
-              <img class="offer-card__image" src="images/offer-rome.webp" alt="View of Rome" width="437" height="286" loading="lazy">
-              <div class="offer-card__body">
-                <h3 class="offer-card__title">Rome, Italy</h3>
-                <img class="rating offer-card__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
-                <p class="offer-card__text">5 nights and 4 days in 5 star hotel, breakfast and lunch included. Very popular during the renaissance. Passage and going through the cites of the world in classical literature.</p>
-                <div class="offer-card__footer">
-                  <p class="offer-card__price">From <span class="offer-card__price-value">€750</span></p>
-                  <a class="button offer-card__button" href="#booking" data-destination="Rome">Details</a>
+              </article>
+            </li>
+            <li class="offers__item">
+              <article class="offer-card">
+                <img class="offer-card__image" src="images/offer-rome.webp" alt="View of Rome" width="437" height="286" loading="lazy">
+                <div class="offer-card__body">
+                  <h3 class="offer-card__title">Rome, Italy</h3>
+                  <img class="rating offer-card__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
+                  <p class="offer-card__text">5 nights and 4 days in 5 star hotel, breakfast and lunch included. Very popular during the renaissance. Passage and going through the cites of the world in classical literature.</p>
+                  <div class="offer-card__footer">
+                    <p class="offer-card__price">From <span class="offer-card__price-value">€750</span></p>
+                    <a class="button offer-card__button" href="#booking">Details</a>
+                  </div>
                 </div>
-              </div>
-            </article>
-          </li>
-        </ul>
+              </article>
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -275,49 +244,61 @@
         <ul class="trips__list">
           <li class="trips__item">
             <article class="trip-card">
-              <button class="trip-card__picture" type="button" aria-expanded="false" aria-label="Show details: Rome City Tour">
+              <input class="trip-card__select" type="radio" name="trip" id="rome-select" aria-label="Show details: Rome City Tour" aria-controls="rome-details">
+              <label class="trip-card__picture" for="rome-select">
                 <img class="trip-card__image" src="images/trip-rome.webp" alt="Colosseum in Rome" width="300" height="399" loading="lazy">
-              </button>
-              <div class="trip-card__details">
-                <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€99/Day</span></p>
-                <h3 class="trip-card__title">Rome City Tour</h3>
-                <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+              </label>
+              <div class="trip-card__details" id="rome-details">
+                <div class="trip-card__body">
+                  <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€99/Day</span></p>
+                  <h3 class="trip-card__title">Rome City Tour</h3>
+                  <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+                </div>
               </div>
             </article>
           </li>
           <li class="trips__item">
-            <article class="trip-card trip-card--active">
-              <button class="trip-card__picture" type="button" aria-expanded="true" aria-label="Show details: Paris City Tour">
+            <article class="trip-card">
+              <input class="trip-card__select" type="radio" name="trip" id="paris-select" aria-label="Show details: Paris City Tour" aria-controls="paris-details" checked>
+              <label class="trip-card__picture" for="paris-select">
                 <img class="trip-card__image" src="images/trip-paris.webp" alt="Street in Paris" width="300" height="399" loading="lazy">
-              </button>
-              <div class="trip-card__details">
-                <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€95/Day</span></p>
-                <h3 class="trip-card__title">Paris City Tour</h3>
-                <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+              </label>
+              <div class="trip-card__details" id="paris-details">
+                <div class="trip-card__body">
+                  <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€99/Day</span></p>
+                  <h3 class="trip-card__title">Paris City Tour</h3>
+                  <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+                </div>
               </div>
             </article>
           </li>
           <li class="trips__item">
             <article class="trip-card">
-              <button class="trip-card__picture" type="button" aria-expanded="false" aria-label="Show details: Barcelona City Tour">
+              <input class="trip-card__select" type="radio" name="trip" id="barcelona-select" aria-label="Show details: Barcelona City Tour" aria-controls="barcelona-details">
+              <label class="trip-card__picture" for="barcelona-select">
                 <img class="trip-card__image" src="images/trip-barcelona.webp" alt="Barcelona at night" width="300" height="399" loading="lazy">
-              </button>
-              <div class="trip-card__details">
-                <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€89/Day</span></p>
-                <h3 class="trip-card__title">Barcelona City Tour</h3>
-                <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+              </label>
+              <div class="trip-card__details" id="barcelona-details">
+                <div class="trip-card__body">
+                  <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€89/Day</span></p>
+                  <h3 class="trip-card__title">Barcelona City Tour</h3>
+                  <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+                </div>
               </div>
             </article>
           </li>
           <li class="trips__item">
             <article class="trip-card">
-              <button class="trip-card__picture" type="button" aria-expanded="false" aria-label="Show details: Budapest City Tour">
+              <input class="trip-card__select" type="radio" name="trip" id="budapest-select" aria-label="Show details: Budapest City Tour" aria-controls="budapest-details">
+              <label class="trip-card__picture" for="budapest-select">
                 <img class="trip-card__image" src="images/trip-budapest.webp" alt="Budapest by the river" width="300" height="399" loading="lazy">
-              </button>
-              <div class="trip-card__details">
-                <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€89/Day</span></p>
-                <h3 class="trip-card__title">Budapest City Tour</h3>
-                <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+              </label>
+              <div class="trip-card__details" id="budapest-details">
+                <div class="trip-card__body">
+                  <p class="trip-card__row"><span class="trip-card__type">Guided Tour</span> <span>€89/Day</span></p>
+                  <h3 class="trip-card__title">Budapest City Tour</h3>
+                  <p class="trip-card__row"><img class="rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24"> <span>7 Days tour</span></p>
+                </div>
               </div>
             </article>
           </li>
@@ -334,17 +315,29 @@
             <p class="section-title__text">Our photo gallery on trip</p>
           </div>
           <div class="arrows section__arrows" data-carousel-controls="gallery">
-            <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous photo"></button>
-            <button class="arrows__button arrows__button--next" type="button" aria-label="Next photo"></button>
+            <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous photo" aria-controls="gallery-slides"></button>
+            <button class="arrows__button arrows__button--next" type="button" aria-label="Next photo" aria-controls="gallery-slides"></button>
           </div>
         </div>
 
-        <ul class="gallery__list" data-carousel="gallery">
-          <li class="gallery__item"><img class="gallery__image" src="images/gallery-1.webp" alt="Traveler photo 1" width="320" height="469" loading="lazy"></li>
-          <li class="gallery__item"><img class="gallery__image" src="images/gallery-2.webp" alt="Traveler photo 2" width="320" height="469" loading="lazy"></li>
-          <li class="gallery__item"><img class="gallery__image" src="images/gallery-3.webp" alt="Traveler photo 3" width="320" height="469" loading="lazy"></li>
-          <li class="gallery__item"><img class="gallery__image" src="images/gallery-4.webp" alt="Traveler photo 4" width="320" height="469" loading="lazy"></li>
-        </ul>
+        <div class="carousel" id="gallery-slides" role="region" aria-label="Gallery photos" tabindex="0" data-raised-photo="2">
+          <ul class="carousel__list gallery__list">
+            <li class="gallery__item"><img class="gallery__image" src="images/gallery-1.webp" alt="Traveler photo 1" width="320" height="469" loading="lazy"></li>
+            <li class="gallery__item"><img class="gallery__image" src="images/gallery-2.webp" alt="Traveler photo 2" width="320" height="469" loading="lazy"></li>
+            <li class="gallery__item"><img class="gallery__image" src="images/gallery-3.webp" alt="Traveler photo 3" width="320" height="469" loading="lazy"></li>
+            <li class="gallery__item"><img class="gallery__image" src="images/gallery-4.webp" alt="Traveler photo 4" width="320" height="469" loading="lazy"></li>
+            <!-- Повторяем первые три фото, чтобы на широком экране ряд оставался полным при прокрутке. -->
+            <li class="gallery__item gallery__item--repeat" aria-hidden="true">
+              <img class="gallery__image" src="images/gallery-1.webp" alt="" width="320" height="469" loading="lazy">
+            </li>
+            <li class="gallery__item gallery__item--repeat" aria-hidden="true">
+              <img class="gallery__image" src="images/gallery-2.webp" alt="" width="320" height="469" loading="lazy">
+            </li>
+            <li class="gallery__item gallery__item--repeat" aria-hidden="true">
+              <img class="gallery__image" src="images/gallery-3.webp" alt="" width="320" height="469" loading="lazy">
+            </li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -358,39 +351,41 @@
           </div>
         </div>
 
-        <ul class="testimonials__list" data-carousel="testimonials">
-          <li class="testimonials__item">
-            <article class="review">
-              <img class="review__avatar" src="images/avatar-john-doe.webp" alt="John Doe" width="100" height="100" loading="lazy">
-              <p class="review__text">But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system and expound the actual teachings of the great explorer of the truth, the master- builder of human happiness.</p>
-              <img class="rating review__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
-              <h3 class="review__name">John Doe</h3>
-              <p class="review__role">Accountant</p>
-            </article>
-          </li>
-          <li class="testimonials__item">
-            <article class="review">
-              <img class="review__avatar" src="images/avatar-john-smith.webp" alt="John Smith" width="100" height="100" loading="lazy">
-              <p class="review__text">But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system and expound the actual teachings of the great explorer of the truth, the master- builder of human happiness.</p>
-              <img class="rating review__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
-              <h3 class="review__name">John Smith</h3>
-              <p class="review__role">Journalist, HWO News</p>
-            </article>
-          </li>
-          <li class="testimonials__item">
-            <article class="review">
-              <img class="review__avatar" src="images/avatar-tamara-bellis.webp" alt="Tamara Bellis" width="100" height="100" loading="lazy">
-              <p class="review__text">But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system and expound the actual teachings of the great explorer of the truth, the master- builder of human happiness.</p>
-              <img class="rating review__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
-              <h3 class="review__name">Tamara Bellis</h3>
-              <p class="review__role">Managing Director, JTH</p>
-            </article>
-          </li>
-        </ul>
+        <div class="carousel" id="testimonials-slides" role="region" aria-label="Traveler reviews" tabindex="0">
+          <ul class="carousel__list testimonials__list">
+            <li class="testimonials__item">
+              <article class="review">
+                <img class="review__avatar" src="images/avatar-john-doe.webp" alt="John Doe" width="100" height="100" loading="lazy">
+                <p class="review__text">But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system and expound the actual teachings of the great explorer of the truth, the master- builder of human happiness.</p>
+                <img class="rating review__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
+                <h3 class="review__name">John Doe</h3>
+                <p class="review__role">Accountant</p>
+              </article>
+            </li>
+            <li class="testimonials__item">
+              <article class="review">
+                <img class="review__avatar" src="images/avatar-john-smith.webp" alt="John Smith" width="100" height="100" loading="lazy">
+                <p class="review__text">But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system and expound the actual teachings of the great explorer of the truth, the master- builder of human happiness.</p>
+                <img class="rating review__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
+                <h3 class="review__name">John Smith</h3>
+                <p class="review__role">Journalist, HWO News</p>
+              </article>
+            </li>
+            <li class="testimonials__item">
+              <article class="review">
+                <img class="review__avatar" src="images/avatar-tamara-bellis.webp" alt="Tamara Bellis" width="100" height="100" loading="lazy">
+                <p class="review__text">But I must explain to you how all this mistaken idea of denouncing pleasure and praising pain was born and I will give you a complete account of the system and expound the actual teachings of the great explorer of the truth, the master- builder of human happiness.</p>
+                <img class="rating review__rating" src="images/icons/rating.svg" alt="Rating: 5 out of 5" width="136" height="24">
+                <h3 class="review__name">Tamara Bellis</h3>
+                <p class="review__role">Managing Director, JTH</p>
+              </article>
+            </li>
+          </ul>
+        </div>
 
         <div class="arrows testimonials__arrows" data-carousel-controls="testimonials">
-          <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous review"></button>
-          <button class="arrows__button arrows__button--next" type="button" aria-label="Next review"></button>
+          <button class="arrows__button arrows__button--prev" type="button" aria-label="Previous review" aria-controls="testimonials-slides"></button>
+          <button class="arrows__button arrows__button--next" type="button" aria-label="Next review" aria-controls="testimonials-slides"></button>
         </div>
       </div>
     </section>
@@ -399,13 +394,12 @@
     <section class="newsletter" id="newsletter">
       <div class="newsletter__card">
         <h2 class="newsletter__title">Our Newsletter</h2>
-        <form class="newsletter__form" action="#" method="get" novalidate>
+        <form class="newsletter__form" data-demo>
           <label class="newsletter__field">
             <span class="newsletter__label">Email</span>
-            <input class="newsletter__input" type="email" name="email" placeholder="Enter your email" autocomplete="email">
+            <input class="newsletter__input" type="email" name="email" placeholder="Enter your email" autocomplete="email" required>
           </label>
           <button class="button newsletter__button" type="submit">Subscribe</button>
-          <p class="newsletter__message" role="status" aria-live="polite" hidden></p>
         </form>
       </div>
     </section>
@@ -435,8 +429,7 @@
         <ul class="footer__list">
           <li><a class="footer__link" href="#destinations">Destinations</a></li>
           <li><a class="footer__link" href="mailto:info@travellian.com">Supports</a></li>
-          <li><a class="footer__link" href="#">Terms &amp; Conditions</a></li>
-          <li><a class="footer__link" href="#">Privacy</a></li>
+          <li><a class="footer__link" href="404.html">404 Page</a></li>
         </ul>
       </div>
 

@@ -34,17 +34,17 @@
   &__list {
     @include reset-list;
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: $gap;
 
     @include tablet {
-      display: block;
+      display: flex;
     }
   }
 
-  &__item:not(:first-child) {
+  &__item {
     @include tablet {
-      display: none;
+      flex: 0 0 100%;
     }
   }
 }

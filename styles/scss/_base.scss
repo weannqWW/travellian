@@ -32,17 +32,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-// Если в системе отключена анимация, переход к разделам мгновенный
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
 .page {
   min-width: 320px;
   margin: 0;

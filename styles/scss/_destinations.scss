@@ -33,25 +33,19 @@
     }
   }
 
-  // Ряд шире контейнера: лишние карточки прячутся за правым краем
+  // На компьютере в окне карусели помещаются три карточки и два промежутка.
   &__list {
     @include reset-list;
     display: flex;
     gap: $gap;
-
-    @include tablet {
-      display: block;
-    }
   }
 
   &__item {
-    flex: 0 0 497px;
+    flex: 0 0 calc((100% - 2 * $gap) / 3);
 
     // На планшетах и телефонах видна одна карточка
-    &:not(:first-child) {
-      @include tablet {
-        display: none;
-      }
+    @include tablet {
+      flex-basis: 100%;
     }
   }
 }

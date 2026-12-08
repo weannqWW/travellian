@@ -1,63 +1,34 @@
 @use "variables" as *;
 @use "mixins" as *;
 
-// Первый экран: фоновое фото, заголовок, слайдер и форма поездки
-
-// Фоновое фото с тёмным слоем 30%, как в макете
-@mixin hero-photo($file) {
-  background-image: linear-gradient(rgba($color-black, 0.3), rgba($color-black, 0.3)), url("../../images/#{$file}");
-}
-
+// Первое фото остаётся фоном на всех экранах.
 .hero {
   position: relative;
   background-color: $color-dark;
-  background-position: center;
+  background-image: linear-gradient(rgba($color-black, 0.3), rgba($color-black, 0.3)), url("../../images/hero-1.webp");
+  background-position: center 92.6%;
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: auto 212%;
   color: $color-white;
-  transition: background-image 0.5s ease;
 
-  // По модификатору на каждый слайд, скрипт их переключает.
-  // Первое фото кадрировано как в макете: в каждом фрейме видна своя часть.
-  &--slide-1 {
-    @include hero-photo("hero-1.webp");
-    background-position: center 92.6%;
-    background-size: auto 212%;
-
-    @include wide {
-      background-position: center 97.5%;
-      background-size: cover;
-    }
-
-    @include laptop {
-      background-position: center bottom;
-      background-size: cover;
-    }
-
-    @include tablet {
-      background-position: left 85%;
-      background-size: auto 182%;
-    }
-
-    @include mobile {
-      background-position: 8% 85%;
-    }
+  @include wide {
+    background-position: center 97.5%;
+    background-size: cover;
   }
 
-  &--slide-2 {
-    @include hero-photo("hero-2.webp");
+  @include laptop {
+    background-position: center bottom;
+    background-size: cover;
   }
 
-  &--slide-3 {
-    @include hero-photo("hero-3.webp");
+  @include tablet {
+    background-position: left 85.25%;
+    background-size: auto 182.51%;
   }
 
-  &--slide-4 {
-    @include hero-photo("hero-4.webp");
-  }
-
-  &--slide-5 {
-    @include hero-photo("hero-5.webp");
+  @include mobile {
+    background-position: 8% 85%;
+    background-size: auto 182%;
   }
 
   &__inner {
@@ -118,75 +89,6 @@
     @include mobile {
       font-size: 18px;
       line-height: 21px;
-    }
-  }
-
-  // Точки и стрелки, которые переключают фоновое фото
-  &__slider {
-    position: absolute;
-    top: 483px;
-    right: 32px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 23px;
-
-    @include wide {
-      right: 80px;
-    }
-
-    @include laptop {
-      top: 304px;
-    }
-
-    @include tablet {
-      top: 280px;
-      right: 36px;
-    }
-
-    @include mobile {
-      display: none;
-    }
-  }
-
-  &__dots {
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
-  }
-
-  &__dot {
-    @include reset-button;
-    width: 16px;
-    height: 16px;
-    border-radius: 50%;
-    background-color: $color-white;
-    transition: background-color $transition;
-
-    &--active {
-      background-color: $color-accent;
-    }
-  }
-
-  &__arrows {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  &__arrow {
-    @include reset-button;
-    width: 16px;
-    height: 8px;
-    background-position: center;
-    background-repeat: no-repeat;
-
-    &--prev {
-      background-image: url("../../images/icons/chevron-up.svg");
-    }
-
-    &--next {
-      background-image: url("../../images/icons/chevron-down-accent.svg");
     }
   }
 }
@@ -272,9 +174,8 @@
     }
   }
 
-  // Текстовое поле, список и видимая часть поля даты выглядят одинаково
-  &__input,
-  &__date {
+  // Поля формы оформлены одинаково. Для даты используется календарь браузера.
+  &__input {
     display: block;
     width: 100%;
     padding: 0 0 9px;
@@ -301,8 +202,7 @@
   }
 
   // Иконка 24px и отступ 10px под ней, как в макете
-  &__input--select,
-  &__date {
+  &__input--select {
     min-height: 34px;
     padding-right: 28px;
     background-image: url("../../images/icons/chevron-down.svg");
@@ -316,37 +216,9 @@
     cursor: pointer;
   }
 
-  &__field--invalid &__input,
-  &__field--invalid &__date {
-    border-bottom-color: $color-accent;
-  }
-
-  &__date {
-    position: relative;
-    overflow: hidden;
-    white-space: nowrap;
-
-    &:focus-within {
-      @include focus-ring;
-    }
-  }
-
-  &__date-text {
-    display: block;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  // Настоящее поле даты лежит поверх текста и остаётся невидимым
-  &__date-input {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    opacity: 0;
-    cursor: pointer;
+  &__input--date {
+    min-height: 34px;
+    min-width: 0;
   }
 
   &__submit {
@@ -364,7 +236,7 @@
     font-size: 36px;
     line-height: $line-title;
     text-align: left;
-    transition: background-color $transition;
+
 
     &:hover {
       background-color: $color-accent-dark;

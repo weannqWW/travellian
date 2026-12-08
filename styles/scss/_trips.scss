@@ -85,7 +85,7 @@
   &__list {
     @include reset-list;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: $gap;
 
     @include tablet {
@@ -111,13 +111,18 @@
 .trip-card {
   &__picture {
     @include reset-button;
+    position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     overflow: hidden;
     border-radius: $radius-card;
+    // У закрытой карточки фото чуть ниже. Сдвиг не меняет высоту ряда.
+    transform: translateY(73px);
 
     @include tablet {
       cursor: default;
+      transform: none;
     }
   }
 
@@ -125,7 +130,6 @@
     @include cover-image;
     height: 399px;
     filter: brightness(0.8);
-    transition: filter $transition;
 
     @include laptop {
       height: 350px;
@@ -140,18 +144,24 @@
     filter: brightness(0.9);
   }
 
-  // Описание видно только у выбранной карточки, на планшетах и телефонах — у всех
+  // Место под описание есть у всех карточек, даже когда текст скрыт.
   &__details {
-    display: none;
-    padding: 20px 0;
+    opacity: 0;
+    visibility: hidden;
 
     @include tablet {
-      display: block;
+      opacity: 1;
+      visibility: visible;
     }
   }
 
+  &--active &__picture {
+    transform: none;
+  }
+
   &--active &__details {
-    display: block;
+    opacity: 1;
+    visibility: visible;
   }
 
   &__row {
@@ -160,6 +170,14 @@
     justify-content: space-between;
     gap: 12px;
     line-height: 21px;
+
+    &:first-child {
+      margin-top: 20px;
+    }
+
+    &:last-child {
+      margin-bottom: 20px;
+    }
 
     @include tablet {
       font-size: 24px;
@@ -193,4 +211,37 @@
       line-height: 37px;
     }
   }
+}
+
+// Меняются только положение фото и прозрачность текста, размеры блока остаются прежними.
+@media (min-width: ($screen-tablet + 1px)) and (prefers-reduced-motion: no-preference) {
+  .trip-card__picture {
+    transition: transform 250ms ease;
+  }
+
+  .trip-card__details {
+    transition: opacity 250ms ease, visibility 250ms ease;
+  }
+}
+
+/* Выбор тура средствами HTML и CSS, без JavaScript. */
+.trip-card__select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.trip-card__select:checked + .trip-card__picture {
+  transform: none;
+}
+.trip-card__select:checked ~ .trip-card__details {
+  opacity: 1;
+  visibility: visible;
+}
+.trip-card__select:focus-visible + .trip-card__picture {
+  outline: 3px solid #ff7757;
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .trip-card__select { display: none; }
 }

@@ -1,0 +1,42 @@
+@use "variables" as *;
+
+// Лента прокручивается пальцем. Каждый слайд останавливается у её левого края.
+.carousel {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-accent;
+    outline-offset: -2px;
+  }
+
+  &__list > li {
+    min-width: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+  }
+}
+
+.arrows__button:disabled,
+.arrows__button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+// На компьютере все специальные предложения видны сразу.
+@media (min-width: ($screen-tablet + 1px)) {
+  .offers .section__arrows {
+    display: none;
+  }
+}

@@ -25,15 +25,6 @@
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
 .page {
   min-width: 320px;
   margin: 0;
@@ -142,7 +133,6 @@ select:focus-visible {
   text-align: center;
   text-decoration: none;
   cursor: pointer;
-  transition: background-color 0.3s ease;
 }
 .button:hover {
   background-color: #e9603f;
@@ -233,7 +223,6 @@ select:focus-visible {
   border-radius: 12px;
   background-position: center;
   background-repeat: no-repeat;
-  transition: opacity 0.3s ease;
 }
 .arrows__button:hover {
   opacity: 0.85;
@@ -253,6 +242,42 @@ select:focus-visible {
   height: 24px;
 }
 
+.carousel {
+  position: relative;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .carousel {
+    scroll-behavior: smooth;
+  }
+}
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+.carousel:focus-visible {
+  outline: 2px solid #ff7757;
+  outline-offset: -2px;
+}
+.carousel__list > li {
+  min-width: 0;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+.arrows__button:disabled,
+.arrows__button[aria-disabled=true] {
+  opacity: 0.55;
+  cursor: default;
+}
+
+@media (min-width: 1024px) {
+  .offers .section__arrows {
+    display: none;
+  }
+}
 .header {
   position: absolute;
   top: 0;
@@ -285,9 +310,18 @@ select:focus-visible {
   width: 234px;
   height: auto;
 }
+@media (max-width: 1023px) {
+  .header__logo {
+    align-self: flex-start;
+    width: 194px;
+    margin-top: 2px;
+  }
+}
 @media (max-width: 767px) {
   .header__logo {
+    align-self: center;
     width: 140px;
+    margin-top: 0;
   }
 }
 .header__panel {
@@ -335,7 +369,6 @@ select:focus-visible {
 .header__login {
   font-size: 20px;
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 .header__login:hover {
   color: #ff7757;
@@ -365,7 +398,6 @@ select:focus-visible {
   height: 2px;
   border-radius: 1px;
   background-color: #ffffff;
-  transition: transform 0.3s ease, opacity 0.3s ease;
 }
 .header--open .header__burger-line:nth-child(1) {
   transform: translateY(10px) rotate(45deg);
@@ -407,7 +439,6 @@ select:focus-visible {
   font-size: 20px;
   line-height: 24px;
   text-decoration: none;
-  transition: border-color 0.3s ease;
 }
 .menu__link:hover {
   border-color: #ff7757;
@@ -420,51 +451,35 @@ select:focus-visible {
 .hero {
   position: relative;
   background-color: #172432;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-size: cover;
-  color: #ffffff;
-  transition: background-image 0.5s ease;
-}
-.hero--slide-1 {
   background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../../images/hero-1.webp");
   background-position: center 92.6%;
+  background-repeat: no-repeat;
   background-size: auto 212%;
+  color: #ffffff;
 }
 @media (min-width: 1920px) {
-  .hero--slide-1 {
+  .hero {
     background-position: center 97.5%;
     background-size: cover;
   }
 }
 @media (max-width: 1279px) {
-  .hero--slide-1 {
+  .hero {
     background-position: center bottom;
     background-size: cover;
   }
 }
 @media (max-width: 1023px) {
-  .hero--slide-1 {
-    background-position: left 85%;
-    background-size: auto 182%;
+  .hero {
+    background-position: left 85.25%;
+    background-size: auto 182.51%;
   }
 }
 @media (max-width: 767px) {
-  .hero--slide-1 {
+  .hero {
     background-position: 8% 85%;
+    background-size: auto 182%;
   }
-}
-.hero--slide-2 {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../../images/hero-2.webp");
-}
-.hero--slide-3 {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../../images/hero-3.webp");
-}
-.hero--slide-4 {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../../images/hero-4.webp");
-}
-.hero--slide-5 {
-  background-image: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)), url("../../images/hero-5.webp");
 }
 .hero__inner {
   padding-top: 270px;
@@ -532,80 +547,6 @@ select:focus-visible {
     font-size: 18px;
     line-height: 21px;
   }
-}
-.hero__slider {
-  position: absolute;
-  top: 483px;
-  right: 32px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 23px;
-}
-@media (min-width: 1920px) {
-  .hero__slider {
-    right: 80px;
-  }
-}
-@media (max-width: 1279px) {
-  .hero__slider {
-    top: 304px;
-  }
-}
-@media (max-width: 1023px) {
-  .hero__slider {
-    top: 280px;
-    right: 36px;
-  }
-}
-@media (max-width: 767px) {
-  .hero__slider {
-    display: none;
-  }
-}
-.hero__dots {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-.hero__dot {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background-color: #ffffff;
-  transition: background-color 0.3s ease;
-}
-.hero__dot--active {
-  background-color: #ff7757;
-}
-.hero__arrows {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-.hero__arrow {
-  padding: 0;
-  border: 0;
-  background: none;
-  color: inherit;
-  font: inherit;
-  cursor: pointer;
-  width: 16px;
-  height: 8px;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-.hero__arrow--prev {
-  background-image: url("../../images/icons/chevron-up.svg");
-}
-.hero__arrow--next {
-  background-image: url("../../images/icons/chevron-down-accent.svg");
 }
 
 .booking {
@@ -691,7 +632,7 @@ select:focus-visible {
     font-size: 14px;
   }
 }
-.booking__input, .booking__date {
+.booking__input {
   display: block;
   width: 100%;
   padding: 0 0 9px;
@@ -705,21 +646,21 @@ select:focus-visible {
   line-height: 1.333;
 }
 @media (min-width: 1920px) {
-  .booking__input, .booking__date {
+  .booking__input {
     font-size: 20px;
   }
 }
 @media (max-width: 1279px) {
-  .booking__input, .booking__date {
+  .booking__input {
     font-size: 16px;
   }
 }
 @media (max-width: 767px) {
-  .booking__input, .booking__date {
+  .booking__input {
     font-size: 14px;
   }
 }
-.booking__input--select, .booking__date {
+.booking__input--select {
   min-height: 34px;
   padding-right: 28px;
   background-image: url("../../images/icons/chevron-down.svg");
@@ -731,32 +672,9 @@ select:focus-visible {
   appearance: none;
   cursor: pointer;
 }
-.booking__field--invalid .booking__input, .booking__field--invalid .booking__date {
-  border-bottom-color: #ff7757;
-}
-.booking__date {
-  position: relative;
-  overflow: hidden;
-  white-space: nowrap;
-}
-.booking__date:focus-within {
-  outline: 3px solid #ff7757;
-  outline-offset: 3px;
-}
-.booking__date-text {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.booking__date-input {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  opacity: 0;
-  cursor: pointer;
+.booking__input--date {
+  min-height: 34px;
+  min-width: 0;
 }
 .booking__submit {
   padding: 0;
@@ -778,7 +696,6 @@ select:focus-visible {
   font-size: 36px;
   line-height: 1.333;
   text-align: left;
-  transition: background-color 0.3s ease;
 }
 .booking__submit:hover {
   background-color: #e9603f;
@@ -861,17 +778,12 @@ select:focus-visible {
   display: flex;
   gap: 32px;
 }
-@media (max-width: 1023px) {
-  .destinations__list {
-    display: block;
-  }
-}
 .destinations__item {
-  flex: 0 0 497px;
+  flex: 0 0 calc((100% - 64px) / 3);
 }
 @media (max-width: 1023px) {
-  .destinations__item:not(:first-child) {
-    display: none;
+  .destinations__item {
+    flex-basis: 100%;
   }
 }
 
@@ -989,17 +901,17 @@ select:focus-visible {
   padding: 0;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 32px;
 }
 @media (max-width: 1023px) {
   .offers__list {
-    display: block;
+    display: flex;
   }
 }
 @media (max-width: 1023px) {
-  .offers__item:not(:first-child) {
-    display: none;
+  .offers__item {
+    flex: 0 0 100%;
   }
 }
 
@@ -1211,7 +1123,6 @@ select:focus-visible {
   height: 16px;
   background: url("../../images/icons/arrow-accent.svg") center no-repeat;
   background-size: contain;
-  transition: transform 0.3s ease;
 }
 .blog__link:hover::after {
   transform: translateX(6px);
@@ -1296,7 +1207,7 @@ select:focus-visible {
   padding: 0;
   list-style: none;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 32px;
 }
 @media (max-width: 1023px) {
@@ -1327,14 +1238,18 @@ select:focus-visible {
   color: inherit;
   font: inherit;
   cursor: pointer;
+  position: relative;
+  z-index: 1;
   display: block;
   width: 100%;
   overflow: hidden;
   border-radius: 26px;
+  transform: translateY(73px);
 }
 @media (max-width: 1023px) {
   .trip-card__picture {
     cursor: default;
+    transform: none;
   }
 }
 .trip-card__image {
@@ -1343,7 +1258,6 @@ select:focus-visible {
   object-fit: cover;
   height: 399px;
   filter: brightness(0.8);
-  transition: filter 0.3s ease;
 }
 @media (max-width: 1279px) {
   .trip-card__image {
@@ -1359,16 +1273,21 @@ select:focus-visible {
   filter: brightness(0.9);
 }
 .trip-card__details {
-  display: none;
-  padding: 20px 0;
+  opacity: 0;
+  visibility: hidden;
 }
 @media (max-width: 1023px) {
   .trip-card__details {
-    display: block;
+    opacity: 1;
+    visibility: visible;
   }
 }
+.trip-card--active .trip-card__picture {
+  transform: none;
+}
 .trip-card--active .trip-card__details {
-  display: block;
+  opacity: 1;
+  visibility: visible;
 }
 .trip-card__row {
   display: flex;
@@ -1376,6 +1295,12 @@ select:focus-visible {
   justify-content: space-between;
   gap: 12px;
   line-height: 21px;
+}
+.trip-card__row:first-child {
+  margin-top: 20px;
+}
+.trip-card__row:last-child {
+  margin-bottom: 20px;
 }
 @media (max-width: 1023px) {
   .trip-card__row {
@@ -1412,6 +1337,14 @@ select:focus-visible {
   }
 }
 
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .trip-card__picture {
+    transition: transform 250ms ease;
+  }
+  .trip-card__details {
+    transition: opacity 250ms ease, visibility 250ms ease;
+  }
+}
 .gallery {
   padding-bottom: 142px;
 }
@@ -1422,7 +1355,7 @@ select:focus-visible {
 }
 @media (max-width: 1023px) {
   .gallery {
-    padding-bottom: 240px;
+    padding-bottom: 180px;
   }
 }
 .gallery__heading::after {
@@ -1432,23 +1365,27 @@ select:focus-visible {
   margin: 0;
   padding: 0;
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  display: flex;
   gap: 32px;
   padding: 37px 0;
 }
 @media (max-width: 1023px) {
   .gallery__list {
-    grid-template-columns: 1fr;
+    gap: 0;
     padding: 0;
   }
 }
-.gallery__item:nth-child(2) {
-  transform: translateY(-37px);
+.gallery__item {
+  flex: 0 0 calc((100% - 96px) / 4);
 }
 @media (max-width: 1023px) {
-  .gallery__item:nth-child(2) {
-    transform: none;
+  .gallery__item {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 1023px) {
+  .gallery__item--repeat {
+    display: none;
   }
 }
 .gallery__image {
@@ -1475,6 +1412,25 @@ select:focus-visible {
   }
 }
 
+@media (min-width: 1024px) {
+  .gallery [data-raised-photo="2"] .gallery__item:nth-child(2) .gallery__image {
+    transform: translateY(-37px);
+  }
+  .gallery [data-raised-photo="3"] .gallery__item:nth-child(3) .gallery__image {
+    transform: translateY(-37px);
+  }
+  .gallery [data-raised-photo="4"] .gallery__item:nth-child(4) .gallery__image {
+    transform: translateY(-37px);
+  }
+  .gallery [data-raised-photo="5"] .gallery__item:nth-child(5) .gallery__image {
+    transform: translateY(-37px);
+  }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  .gallery__image {
+    transition: transform 230ms ease;
+  }
+}
 .testimonials {
   padding-bottom: 134px;
 }
@@ -1504,12 +1460,15 @@ select:focus-visible {
   }
 }
 .testimonials__header {
-  margin-bottom: 160px;
+  margin-bottom: 95px;
 }
 @media (max-width: 767px) {
   .testimonials__header {
-    margin-bottom: 100px;
+    margin-bottom: 35px;
   }
+}
+.testimonials .carousel {
+  padding-top: 65px;
 }
 @media (max-width: 767px) {
   .testimonials__heading {
@@ -1540,7 +1499,7 @@ select:focus-visible {
     flex-basis: 500px;
   }
 }
-@media (max-width: 767px) {
+@media (max-width: 1023px) {
   .testimonials__item {
     flex-basis: 100%;
   }
@@ -1822,7 +1781,6 @@ select:focus-visible {
 }
 .footer__link {
   text-decoration: none;
-  transition: color 0.3s ease;
 }
 .footer__link:hover {
   color: #ff7757;
@@ -1840,7 +1798,6 @@ select:focus-visible {
 }
 .footer__social {
   display: block;
-  transition: opacity 0.3s ease;
 }
 .footer__social:hover {
   opacity: 0.7;
@@ -1851,11 +1808,19 @@ select:focus-visible {
   flex-direction: column;
   min-height: 100vh;
 }
+.not-found__header {
+  position: relative;
+  background-color: #172432;
+}
 .not-found__main {
   display: flex;
   flex-grow: 1;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 24px;
+  padding: 48px 16px;
+  text-align: center;
 }
 .not-found__code {
   font-family: "Playfair Display", Georgia, serif;
@@ -1868,6 +1833,10 @@ select:focus-visible {
     font-size: 100px;
   }
 }
+.not-found__message {
+  color: #767e86;
+  font-size: 24px;
+}
 .not-found__footer {
   padding: 24px 16px;
   border-top: 1px solid #f5f6f7;
@@ -1875,4 +1844,26 @@ select:focus-visible {
   font-size: 14px;
   line-height: 17px;
   text-align: center;
+}
+
+/* Выбор тура средствами через HTML и CSS. */
+.trip-card__select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.trip-card__select:checked + .trip-card__picture {
+  transform: none;
+}
+.trip-card__select:checked ~ .trip-card__details {
+  opacity: 1;
+  visibility: visible;
+}
+.trip-card__select:focus-visible + .trip-card__picture {
+  outline: 3px solid #ff7757;
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .trip-card__select { display: none; }
 }

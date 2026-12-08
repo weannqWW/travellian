@@ -27,13 +27,17 @@
     }
   }
 
-  // Запас сверху: круглое фото выступает над карточкой
+  // Часть верхнего отступа находится в ленте, чтобы фото не обрезалось.
   &__header {
-    margin-bottom: 160px;
+    margin-bottom: 95px;
 
     @include mobile {
-      margin-bottom: 100px;
+      margin-bottom: 35px;
     }
+  }
+
+  .carousel {
+    padding-top: 65px;
   }
 
   &__heading {
@@ -65,7 +69,7 @@
       flex-basis: 500px;
     }
 
-    @include mobile {
+    @include tablet {
       flex-basis: 100%;
     }
   }

@@ -1,6 +1,7 @@
 // Главный файл: сначала базовые стили, потом блоки в том порядке, как они идут на странице
 @use "base";
 @use "components";
+@use "carousel";
 @use "header";
 @use "hero";
 @use "destinations";
