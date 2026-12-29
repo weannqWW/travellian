@@ -1,3 +1,4 @@
+@charset "UTF-8";
 @font-face {
   font-family: "Playfair Display";
   font-style: normal;
@@ -771,6 +772,14 @@ select:focus-visible {
     line-height: 21px;
   }
 }
+.destinations__carousel {
+  margin-right: calc(50% - 50vw);
+}
+@media (max-width: 1023px) {
+  .destinations__carousel {
+    margin-right: 0;
+  }
+}
 .destinations__list {
   margin: 0;
   padding: 0;
@@ -779,7 +788,7 @@ select:focus-visible {
   gap: 32px;
 }
 .destinations__item {
-  flex: 0 0 calc((100% - 64px) / 3);
+  flex: 0 0 497px;
 }
 @media (max-width: 1023px) {
   .destinations__item {
@@ -1345,6 +1354,33 @@ select:focus-visible {
     transition: opacity 250ms ease, visibility 250ms ease;
   }
 }
+/* Выбор тура средствами HTML и CSS, без JavaScript. */
+.trip-card__select {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.trip-card__select:checked + .trip-card__picture {
+  transform: none;
+}
+
+.trip-card__select:checked ~ .trip-card__details {
+  opacity: 1;
+  visibility: visible;
+}
+
+.trip-card__select:focus-visible + .trip-card__picture {
+  outline: 3px solid #ff7757;
+  outline-offset: 3px;
+}
+
+@media (max-width: 1023px) {
+  .trip-card__select {
+    display: none;
+  }
+}
 .gallery {
   padding-bottom: 142px;
 }
@@ -1844,26 +1880,4 @@ select:focus-visible {
   font-size: 14px;
   line-height: 17px;
   text-align: center;
-}
-
-/* Выбор тура средствами через HTML и CSS. */
-.trip-card__select {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  opacity: 0;
-}
-.trip-card__select:checked + .trip-card__picture {
-  transform: none;
-}
-.trip-card__select:checked ~ .trip-card__details {
-  opacity: 1;
-  visibility: visible;
-}
-.trip-card__select:focus-visible + .trip-card__picture {
-  outline: 3px solid #ff7757;
-  outline-offset: 3px;
-}
-@media (max-width: 1023px) {
-  .trip-card__select { display: none; }
 }

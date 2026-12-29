@@ -33,7 +33,15 @@
     }
   }
 
-  // На компьютере в окне карусели помещаются три карточки и два промежутка.
+  // На широком экране лента доходит до правого края окна.
+  &__carousel {
+    margin-right: calc(50% - 50vw);
+
+    @include tablet {
+      margin-right: 0;
+    }
+  }
+
   &__list {
     @include reset-list;
     display: flex;
@@ -41,7 +49,7 @@
   }
 
   &__item {
-    flex: 0 0 calc((100% - 2 * $gap) / 3);
+    flex: 0 0 497px;
 
     // На планшетах и телефонах видна одна карточка
     @include tablet {
